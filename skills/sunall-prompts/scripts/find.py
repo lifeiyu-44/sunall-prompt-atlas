@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from zipfile import ZipFile
 
 BASE=Path(__file__).resolve().parents[1]
 ONLINE="https://lifeiyu-44.github.io/sunall-prompt-atlas/"
@@ -22,7 +23,15 @@ def locate(library):
 
 
 def search(path, query="", category=None, key=None, daily=False, full=False, limit=5):
-    obj=json.loads(path.read_text(encoding="utf-8-sig"))
+    archive=path.suffix.lower()==".zip"
+    if archive:
+        with ZipFile(path) as z:
+            info=z.getinfo("sunall-local/catalog.json")
+            if info.file_size>20_000_000:raise ValueError("清单过大")
+            obj=json.loads(z.read(info).decode("utf-8-sig"))
+            present=set(z.namelist())
+    else:
+        obj=json.loads(path.read_text(encoding="utf-8-sig"))
     rows=obj["rows"]
     words=query.casefold().split()
     day=(datetime.now(timezone(timedelta(hours=8))).date()-datetime(1970,1,1).date()).days
@@ -51,6 +60,10 @@ def search(path, query="", category=None, key=None, daily=False, full=False, lim
             else:
                 pictures=[]
                 for name in r["images"]:
+                    if not name.startswith('art/') or '\\' in name or '..' in name:continue
+                    if archive:
+                        if "sunall-local/"+name in present:pictures.append("sunall-local/"+name)
+                        continue
                     p=(path.parent/name).resolve()
                     if p.is_relative_to((path.parent/"art").resolve()) and p.is_file():
                         pictures.append(str(p))

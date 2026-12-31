@@ -10,7 +10,7 @@
 
 ## 浏览图册
 
-[按分类查看全文](https://lifeiyu-44.github.io/sunall-prompt-atlas/prompts.html) · [下载 Codex Skill](https://lifeiyu-44.github.io/sunall-prompt-atlas/sunall-prompts.zip) · [查看 Skill](skills/sunall-prompts/SKILL.md)
+[按分类查看全文](https://lifeiyu-44.github.io/sunall-prompt-atlas/prompts.html) · [今日汇总](https://lifeiyu-44.github.io/sunall-prompt-atlas/prompts.html?view=today) · [下载 Codex Skill](https://lifeiyu-44.github.io/sunall-prompt-atlas/sunall-prompts.zip) · [查看 Skill](skills/sunall-prompts/SKILL.md)
 
 - **图文库** 直接展示 12 组项目原创样片与模板。点击图片可替换主体，卡片下方可复制整段。
 - **上传 ZIP** 选择光册导出的完整 ZIP 文件，页面会解包、校验图片摘要并匹配到对应记录。关闭后可在同一浏览器再次打开。文件不发送到 GitHub。点击「移除图册」即可回到公开图文库。

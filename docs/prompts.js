@@ -6,7 +6,7 @@
   };
   const data=window.ATLAS;
   if(!data||!Array.isArray(data.rows)){$('total').textContent='目录没有加载成功，请刷新页面。';return}
-  let records=data.rows, imported=false,daily=false, day=AtlasImport.today();
+  let records=data.rows, imported=false,daily=new URLSearchParams(location.search).get('view')==='today', day=AtlasImport.today();
   const words=r=>r.kind==='studio'?r.prompt.replace('{主体}',r.subject):r.prompt;
   const isNote=r=>r.tags.includes('方法笔记');
   let timer;
@@ -79,8 +79,15 @@
       e.preventDefault();$('words').focus()
     }
   });
-  $('allNotes').onclick=()=>{daily=false;go()};
-  $('todayNotes').onclick=()=>{daily=true;go()};
+  function changeView(value){
+    daily=value;
+    const url=new URL(location.href);url.hash='';
+    if(daily)url.searchParams.set('view','today');else url.searchParams.delete('view');
+    try{history.replaceState(null,'',url.href)}catch{}
+    go();
+  }
+  $('allNotes').onclick=()=>changeView(false);
+  $('todayNotes').onclick=()=>changeView(true);
   function updateDay(){if(day!==AtlasImport.today())go()}
   window.addEventListener('focus',updateDay);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDay()});

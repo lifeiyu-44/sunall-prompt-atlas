@@ -243,3 +243,20 @@ dialog::backdrop {background:var(--backdrop)}
  #dates {gap:8px}
  #clock {font-size:var(--micro)}
 }
+
+.turn,.frameCount,.extraPics {position:absolute;display:grid;place-items:center;color:var(--white);background:var(--backdrop)}
+.turn {top:calc(50% - 22px);height:44px;width:44px;border-radius:var(--round);border:1px solid var(--muted)}
+.turn:hover {background:var(--brand);color:var(--white)}
+.turn.next {right:12px}
+.turn.prev {left:12px}
+.frameCount {bottom:12px;padding:4px 12px;border-radius:var(--round);font-size:var(--micro);font-variant-numeric:tabular-nums}
+.mini {min-height:44px}
+.mini:focus-visible,.mini:hover {outline:2px solid var(--brand);outline-offset:-2px}
+.extraPics {inset:0}
+.dropState {position:fixed;z-index:100;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--backdrop);color:var(--white);pointer-events:none;padding:32px;text-align:center;backdrop-filter:blur(8px)}
+.dropState b {font-size:var(--title);line-height:1.4}
+.dropState progress {max-width:75vw;width:400px;height:16px;accent-color:var(--brand)}
+#forget {color:var(--muted)}
+#forget:hover {color:var(--red)}
+@media(max-width:860px){.detailTop .close {position:sticky;z-index:3;margin-left:auto;top:0;right:0} .detailTop {position:sticky;top:0;z-index:3;background:var(--surface);padding:4px 0} .detail {padding-top:0} .turn.next {right:8px} .turn.prev {left:8px}}
+@media(max-width:600px){ .reader nav {justify-content:flex-start;gap:24px} }

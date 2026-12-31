@@ -104,13 +104,25 @@ window.AtlasImport=(()=>{
    const select=$('zipPicker'),button=$('upload'),status=$('progress'),forget=$('forget');
    if(db.private){button.hidden=forget.hidden=true;callback(db.rows,null);return}
    let busy=false;
+   const veil=document.createElement('div'),title=document.createElement('b'),meter=document.createElement('progress'),hint=document.createElement('span');
+   veil.className='dropState';veil.hidden=true;
+   veil.setAttribute('role','status');meter.max=100;
+   hint.textContent='自动读取清单并匹配原图，文件不会发送到服务器';
+   veil.append(title,meter,hint);document.body.append(veil);
    async function activate(file,fresh){
-     busy=true;button.disabled=true;
+     busy=true;button.disabled=forget.disabled=true;
      try{
        status.textContent=fresh?'正在识别 ZIP…':'正在打开已导入的图册…';
-       const pack=await load(file,fresh?(n,total)=>{status.textContent='校验配图 '+n+' / '+total}:null);
+       if(fresh){
+         veil.hidden=false;meter.hidden=false;meter.value=0;title.textContent='正在读取图册清单';
+       }
+       const pack=await load(file,fresh?(n,total)=>{
+         title.textContent='正在匹配图片　'+n+' / '+total;
+         meter.value=96*n/total;
+       }:null);
        let persisted=true;
        if(fresh){
+        title.textContent='正在保存到当前浏览器';meter.value=98;
         try{await storage('put',file.slice(0,file.size,'application/zip'))}
         catch{persisted=false}
        }
@@ -121,21 +133,31 @@ window.AtlasImport=(()=>{
      }catch(e){
        status.textContent='读取失败，请选用完整的光册 ZIP。原数据未被替换。';
        if(!fresh)forget.hidden=false;
-     }finally{busy=false;button.disabled=false}
+     }finally{busy=false;button.disabled=forget.disabled=false;veil.hidden=true}
    }
    button.onclick=()=>{if(!busy){select.value='';select.click()}};
    select.onchange=()=>{if(select.files[0])activate(select.files[0],true)};
    forget.onclick=async()=>{
      if(busy)return;
-     try{await storage('delete')}catch{}
+     try{await storage('delete')}catch{
+       status.textContent='未能清除浏览器存储，请检查网站数据权限。';return;
+     }
      forget.hidden=true;select.value='';button.textContent='上传 ZIP';
      status.textContent='已移除已导入的图册，原 ZIP 保持不变。';callback(db.rows,null);
    };
-   window.addEventListener('dragover',e=>e.preventDefault());
+   window.addEventListener('dragover',e=>{
+     e.preventDefault();
+     if(busy||!e.dataTransfer.types.includes('Files'))return;
+     if(document.querySelector('dialog[open]'))return;
+     veil.hidden=false;meter.hidden=true;title.textContent='松开鼠标，导入光册 ZIP';
+   });
+   window.addEventListener('dragleave',e=>{if(!busy&&!e.relatedTarget)veil.hidden=true});
    window.addEventListener('drop',e=>{
      e.preventDefault();if(busy)return;
+     veil.hidden=true;
      const file=e.dataTransfer.files[0];
      if(file&&file.name.toLowerCase().endsWith('.zip'))activate(file,true);
+     else status.textContent='请选择光册导出的 ZIP 文件。';
    });
    button.disabled=true;
    let stored;
