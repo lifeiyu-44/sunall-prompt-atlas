@@ -127,7 +127,7 @@ dialog::backdrop {background:var(--backdrop)}
 .small p {margin:16px 0;line-height:1.8}
 .small .close {float:right}
 @media(min-width:1480px){.wrap {width:min(1440px,90%)} #grid:has(.private) {grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:1000px){
+@media(max-width:1160px){
  .top {flex-wrap:wrap;gap:0;padding:12px 0 0}
  nav {order:3;flex-basis:100%;margin-top:8px}
  #grid {gap:16px}
@@ -182,3 +182,6 @@ dialog::backdrop {background:var(--backdrop)}
 .private .art:has(.mask) .mask {max-width:calc(100% - 72px);padding:4px 4px 4px 0}
 .private .art:has(.mask) .fav {top:8px}
 @media(max-width:1000px){.private .art:has(.mask){min-height:80px}}
+#byType {display:flex;gap:8px;margin-bottom:12px}
+#byType button {padding:0 12px}
+#byType button[aria-pressed=true] {color:var(--brand);background:var(--tint)}

@@ -102,5 +102,30 @@ class TestAtlas(unittest.TestCase):
             self.assertEqual([json.loads(d) for d, in con.execute("select data_json from entries order by rowid")],expected)
         con.close()
 
+    def test_daily_variants(self):
+        from datetime import datetime, timezone, timedelta
+        day=datetime.now(timezone(timedelta(hours=8))).date()
+        n=(day-datetime(1970,1,1).date()).days
+        rows=atlas.read(atlas.ROOT/"data/studio.json")
+        with sqlite3.connect(f"{(atlas.SITE/'atlas.sqlite').as_uri()}?mode=ro",uri=True) as db:
+            self.assertEqual(db.execute("select count(*),count(distinct prompt) from variants").fetchone(),(360,360))
+            actual=dict(db.execute("select entry,prompt from today"))
+            self.assertEqual(len(actual),len(rows))
+            for r in rows:
+                i=n+r["tile"]
+                p=r["prompt"].replace("{主体}",r["ideas"][i%4])+r["accents"][i%5]+r["details"][i%3]
+                self.assertEqual(actual[r["id"]],p)
+        db.close()
+
+    def test_private_picks_exclude_notes(self):
+        items=[sample(),sample(id="100-2-2"),sample(id="100-2-3",category="第二类"),
+               sample(id="100-2-4",category="笔记",tags=["方法笔记"])]
+        atlas.render(items,self.site,True)
+        with sqlite3.connect(self.site/"atlas.sqlite") as db:
+            categories=list(db.execute("select category from daily_selection"))
+            self.assertEqual(set(categories),{("测试",),("第二类",)})
+            self.assertEqual(len(categories),2)
+        db.close()
+
 
 if __name__=="__main__":unittest.main()

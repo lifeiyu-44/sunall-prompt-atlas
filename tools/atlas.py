@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "docs"
 URL = re.compile(r"https://linux\.do/t/topic/([1-9]\d*)(?:/([1-9]\d*))?")
 MEDIA = re.compile(r"art/[a-f0-9]{64}\.(?:jpeg|jpg|webp|png|gif|avif)")
-ALLOWED = set("id title kind date category tags images url author note prompt tile subject ideas permission pairing".split())
+ALLOWED = set("id title kind date category tags images url author note prompt tile subject ideas accents details permission pairing".split())
 
 
 def read(path):
@@ -50,6 +50,9 @@ def validate(rows, site, private=False):
                 raise ValueError("模板必须独立署名")
             if "{主体}" not in r["prompt"] or not r["subject"] or not r["ideas"] or r["tile"] not in range(6):
                 raise ValueError("模板缺少变量或预览")
+            for field, size in (("ideas",4),("accents",5),("details",3)):
+                if len(set(r[field]))!=size or len(r[field])!=size or not all(isinstance(t,str) and t.strip() for t in r[field]):
+                    raise ValueError("变体选项数量不匹配")
         else:
             m = URL.fullmatch(r["url"])
             if not m or r["author"] != "sunall" or not re.fullmatch(m[1]+"-"+(m[2] or "1")+r"(?:-\d+)?",key):
@@ -99,12 +102,20 @@ def write(path, data):
     os.replace(f.name, path)
 
 
+def variants(r):
+    for day in range(60):
+        n=day+r["tile"]
+        subject=r["ideas"][n%4]
+        extra=r["accents"][n%5]+r["details"][n%3]
+        yield r["id"],day,subject,r["prompt"].replace("{主体}",subject)+extra
+
+
 def database(rows, path):
     conn = sqlite3.connect(":memory:")
     try:
         conn.executescript("""
         PRAGMA foreign_keys=ON;
-        PRAGMA user_version=1;
+        PRAGMA user_version=2;
         CREATE TABLE entries (
           id TEXT PRIMARY KEY, kind TEXT NOT NULL, title TEXT NOT NULL, category TEXT NOT NULL,
           published TEXT NOT NULL, author TEXT NOT NULL, url TEXT NOT NULL, prompt TEXT NOT NULL,
@@ -117,6 +128,23 @@ def database(rows, path):
         CREATE TABLE tags (entry TEXT REFERENCES entries(id),tag TEXT, PRIMARY KEY(entry,tag));
         CREATE INDEX by_scene ON entries(category,published);
         CREATE INDEX by_tag ON tags(tag);
+        CREATE TABLE variants (
+          entry TEXT REFERENCES entries(id), slot INTEGER NOT NULL, subject TEXT NOT NULL,
+          prompt TEXT NOT NULL, PRIMARY KEY(entry,slot)
+        );
+        CREATE VIEW today AS
+          SELECT date('now','+8 hours') AS day,e.category,v.subject,v.prompt,v.entry
+          FROM variants v JOIN entries e ON e.id=v.entry
+          WHERE v.slot = (CAST(strftime('%s','now') AS INTEGER)+28800)/86400 % 60;
+        CREATE VIEW daily_selection AS
+          WITH ranked AS (
+            SELECT e.*,row_number() OVER (PARTITION BY category ORDER BY id) - 1 AS rank,
+              count(*) OVER (PARTITION BY category) AS total
+            FROM entries e WHERE e.kind='source' AND NOT EXISTS
+              (SELECT 1 FROM tags t WHERE t.entry=e.id AND t.tag='方法笔记')
+          )
+          SELECT id,category,title,url,prompt FROM ranked
+          WHERE rank=(CAST(strftime('%s','now') AS INTEGER)+28800)/86400 % total;
         """)
         for r in rows:
             conn.execute("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?)", (
@@ -124,6 +152,8 @@ def database(rows, path):
                 r["prompt"],r["note"],r.get("pairing"),json.dumps(r,ensure_ascii=False)))
             conn.executemany("INSERT INTO images VALUES (?,?,?)",[(r["id"],i,x) for i,x in enumerate(r["images"],1)])
             conn.executemany("INSERT INTO tags VALUES (?,?)",[(r["id"],t) for t in set_sorted(r["tags"])])
+            if r["kind"]=="studio":
+                conn.executemany("INSERT INTO variants VALUES (?,?,?,?)",variants(r))
         conn.commit()
         if conn.execute("PRAGMA integrity_check").fetchone() != ("ok",) or conn.execute("PRAGMA foreign_key_check").fetchall():
             raise ValueError("SQLite 完整性检查失败")
@@ -165,7 +195,7 @@ def render(rows, site, private=False):
     write(site/"catalog.js","window.ATLAS="+encoded+";\n")
     write(site/"catalog.json",json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
     if private:
-        for name in ("index.html","app.js","style.css","mark.svg"):
+        for name in ("index.html","app.js","style.css","mark.svg","open-pack.js"):
             write(site/name,(SITE/name).read_bytes())
     else:
         write(ROOT/"CATALOG.md",markdown(rows))
