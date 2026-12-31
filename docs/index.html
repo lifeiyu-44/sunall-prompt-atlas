@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>光册 · Prompt Atlas</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="logo" href="./index.html" aria-label="光册首页"><img src="mark.svg" alt="" width="36" height="36">光册 <small>Prompt Atlas</small></a>
+<nav id="nav" aria-label="浏览模式"></nav>
+<div class="account">
+<button id="folder" class="soft" title="选取本地版图册文件夹"><span data-icon="folder"></span>打开本地图册</button>
+<input hidden type="file" webkitdirectory multiple id="picker" aria-label="本地图册文件夹">
+<a class="icon" data-icon="github" href="https://github.com/lifeiyu-44/sunall-prompt-atlas" rel="noopener noreferrer" target="_blank" aria-label="GitHub 仓库" title="GitHub 仓库"></a>
+</div></div></header>
+<main class="wrap">
+<section class="headline">
+<div><p id="eyebrow" class="eyebrow">PROMPT ATLAS</p>
+<h1 id="heading">提示词图册</h1>
+<p id="intro" class="muted">正在读取本地目录…</p></div>
+<div class="tools">
+<label class="search"><span data-icon="search"></span><input id="q" type="search" aria-label="搜索场景、标签或提示词" placeholder="搜索场景、标签或提示词"><kbd>/</kbd></label>
+</div>
+</section>
+<section id="filters" aria-label="分类筛选">
+<label id="byPost" hidden>按原帖查看<select id="topic" aria-label="选择原帖"></select></label>
+<div id="chips"></div>
+<div id="toolbar"><span id="count" aria-live="polite"></span>
+<button id="safety" hidden class="line"></button>
+<button id="sort" class="line"></button>
+</div></section>
+<div id="grid" aria-live="polite"></div>
+<div id="empty" hidden><h2 id="emptyTitle"></h2><p id="emptyNote"></p><button id="reset" class="solid">清除筛选</button></div>
+<div id="paging" hidden><button class="soft" id="more">加载更多</button></div>
+<noscript>此页面需要 JavaScript。仓库的 CATALOG.md 可以直接阅读。</noscript>
+</main>
+<footer class="wrap"><span id="stats"></span><div><a id="origin" href="https://linux.do/u/sunall/activity" target="_blank" rel="noreferrer">sunall 的活动 ↗</a><a id="db" href="atlas.sqlite" download>SQLite 数据库 ↓</a><a id="export" href="catalog.json" download>JSON ↓</a></div></footer>
+<dialog id="info" aria-labelledby="name">
+<div class="split">
+<section id="media" aria-label="图像预览">
+<div class="stage" id="stage"></div>
+<div id="strip"></div>
+</section>
+<section class="detail">
+<div class="detailTop"><span class="eyebrow" id="meta"></span><button class="icon close" data-icon="x" aria-label="关闭详情"></button></div>
+<h2 id="name"></h2>
+<div id="labels"></div>
+<p id="explain"></p>
+<label id="change" hidden>替换主体<input id="subject" maxlength="90" autocomplete="off"></label>
+<div id="promptTitle"><b>提示词</b><span id="length"></span></div>
+<pre id="content" tabindex="0"></pre>
+<div class="actions">
+<button id="copy" class="solid"><span data-icon="copy"></span>复制提示词</button>
+<button id="favorite" class="soft"></button>
+<a id="source" class="soft" target="_blank" rel="noreferrer">查看原帖 ↗</a>
+</div>
+</section></div></dialog>
+<dialog id="choose" class="small" aria-labelledby="choose-title">
+<button class="icon close" data-icon="x" aria-label="取消"></button>
+<h2 id="choose-title">打开本地图册</h2>
+<p>选择包含 <b>catalog.json</b> 和 <b>art</b> 的图册文件夹。浏览器可能把选取文件夹称为“上传”，页面只在本机读取文件，不向服务器发送内容。</p>
+<p>本地图册可能含成人内容。请确认你已满 18 岁并有权查看。打开后图片默认隐藏，关闭或刷新网页即可清除本次载入的数据。</p>
+<button class="solid" id="agree">已确认，选择文件夹</button>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>
