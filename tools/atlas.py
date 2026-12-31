@@ -165,7 +165,7 @@ def render(rows, site, private=False):
     write(site/"catalog.js","window.ATLAS="+encoded+";\n")
     write(site/"catalog.json",json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
     if private:
-        for name in ("index.html","app.js","style.css","mark.svg","art/studio.png"):
+        for name in ("index.html","app.js","style.css","mark.svg"):
             write(site/name,(SITE/name).read_bytes())
     else:
         write(ROOT/"CATALOG.md",markdown(rows))

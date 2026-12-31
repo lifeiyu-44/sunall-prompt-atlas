@@ -134,7 +134,7 @@
   function picture(r,index=0,large=false,allow=false){
     if(!allow&&isHidden(r)&&r.images.length)return mask('图片已隐藏','hide');
     const studio=r.kind==='studio';
-    const src=studio?'art/studio.png':r.images[index]?pathFor(r.images[index]):'';
+    const src=studio?'art/studio.webp':r.images[index]?pathFor(r.images[index]):'';
     if(!src)return mask(r.images.length?'未找到配图':'仅原帖文字');
     const img=el('img',studio?'sheet tile'+r.tile:'');
     img.alt=r.title+(studio?' · 原创样片':' · 配图 '+(index+1));

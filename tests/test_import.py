@@ -16,11 +16,11 @@ class TestImport(unittest.TestCase):
         self.folder=Path(t.name)/"input"
         self.site=Path(t.name)/"album"
         self.folder.mkdir()
-        self.item=dict(slot=1,title="样片",category="静物",text="item.txt",images=["shot.png"])
+        self.item=dict(slot=1,title="样片",category="静物",text="item.txt",images=["shot.webp"])
         self.rec=dict(author="sunall",topic="合成测试",url="https://linux.do/t/topic/999/3",
                       date="2026-01-01",groups=[self.item])
         atlas.write(self.folder/"item.txt","拍一张桌面静物。")
-        atlas.write(self.folder/"shot.png",(atlas.SITE/"art/studio.png").read_bytes())
+        atlas.write(self.folder/"shot.webp",(atlas.SITE/"art/studio.webp").read_bytes())
 
     def run_import(self,save=True):
         atlas.write(self.folder/"posts.json",json.dumps([self.rec]))
