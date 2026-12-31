@@ -2,6 +2,8 @@
 
 [打开 GitHub Pages 图册](https://lifeiyu-44.github.io/sunall-prompt-atlas/) · [直接在 GitHub 阅读分类提示词](CATALOG.md) · [查看 sunall 的公开活动入口](https://linux.do/u/sunall/activity)
 
+> **当前线上预览**：GitHub Pages 已内置截至 2026-12-31 的完整本地图册快照（210 条记录、193 段提示词、17 条方法笔记、899 张图片），打开即可直接浏览，无需上传 ZIP。快照位于 `docs/full-catalog.js`、`docs/full-catalog.json`、`docs/atlas-full.sqlite` 与 `docs/art/`；内容含成人向图文，仅限有权查看的成年人在授权范围内使用，请勿公开转发。
+
 光册将提示词、同组图片、场景和原帖楼层放在一起。可以搜索全文、收藏、切换同组配图、复制整段文字，也可以在没有服务器的电脑上使用。
 
 ![六个日常摄影场景](docs/art/daily.webp)
@@ -16,7 +18,7 @@
 - **上传 ZIP** 选择光册导出的完整 ZIP 文件，页面会解包、校验图片摘要并匹配到对应记录。关闭后可在同一浏览器再次打开。文件不发送到 GitHub。点击「移除图册」即可回到公开图文库。
 - **提示词分类** 按场景查看全文、复制整组或查看今日汇总。选读按北京时间轮换，打开页面或返回标签页时重新计算。
 - **今日变体** 每个原创模板搭配 60 个不同组合，共 720 个。样片为基础构图参考。日期轮换不代表新增了作者的帖子。
-- **原帖索引** 收录可公开核实的方法与出处。限级帖原文和图片不在仓库中。只读取自己有权保存、查看的图册。成人内容仅供成年人查看。
+- **原帖索引** 收录可公开核实的方法与出处。完整本地快照只用于当前获授权的线上预览，对外传播前请自行核对授权范围。只读取自己有权保存、查看的图册。成人内容仅供成年人查看。
 
 按 `/` 开始搜索，按 `Esc` 关闭详情，按左右方向键切换配图。
 
@@ -33,7 +35,7 @@
 | [tools/bundle.py](tools/bundle.py) | 生成可以离线解压、也可直接选择打开的本地 ZIP |
 | [更新说明](UPDATE.md) | 增量包格式、更新方法与隐私边界 |
 
-公开仓库不包含用户的本地图册、登录凭据、限级帖正文或原图。请勿将本地包提交到 GitHub。公开发布须核对转载授权和平台内容规则。参考 [LINUX DO 服务条款](https://linux.do/tos) 和 [GitHub 内容政策](https://docs.github.com/en/site-policy/acceptable-use-policies/github-sexually-obscene-content)。
+本仓库当前只在 `main/docs` 保存一份经授权用于预览的本地图册快照，不含登录凭据。不要另建公开镜像或转发本地 ZIP；公开传播须核对转载授权和平台内容规则。参考 [LINUX DO 服务条款](https://linux.do/tos) 和 [GitHub 内容政策](https://docs.github.com/en/site-policy/acceptable-use-policies/github-sexually-obscene-content)。
 
 ## 本地构建
 

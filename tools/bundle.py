@@ -19,7 +19,7 @@ def bundle(folder, target):
     rows=atlas.validate(catalog["rows"],site,True)
     media=sorted(set(m for r in rows for m in r["images"]))
     names=["catalog.json","atlas.sqlite","catalog.js","index.html","app.js","style.css","mark.svg","prompts.html","prompts.js","open-pack.js"]
-    names += [name for name in ("README.txt","coverage.csv","pairs.csv") if (site/name).is_file()]
+    names += [name for name in ("README.txt","coverage.csv","pairs.csv","SUMMARY-PROMPT.md","SUMMARY-PROMPT.txt") if (site/name).is_file()]
     names += media
     if len(names)>=20000 or sum((site/n).stat().st_size for n in names)>=2**31-10000000:
         raise ValueError("图库过大，请用文件夹打开")

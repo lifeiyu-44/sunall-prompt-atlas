@@ -49,6 +49,17 @@ python tools/atlas.py --local ../sunall-local
 
 此命令依据本地已有的 `catalog.json` 重建页面和数据库。公开数据由仓库内的 `data/` 单独维护。请勿把本地图册中的 JSON、图片或数据库复制到 `docs/`。
 
+## 更新线上预览快照
+
+当前 `main/docs` 已明确用作授权预览入口，在页面启动前由 `full-catalog.js` 覆盖公开模板数据，因此打开首页、提示词分类和今日汇总都会直接读取完整图册。公开模板文件 `catalog.js`、`catalog.json`、`atlas.sqlite`、`data/` 保持不变。
+
+```sh
+python tools/publish_preview.py
+python -m unittest discover -s tests
+```
+
+脚本读取 `.private/sunall-local`，校验摘要后同步 `full-catalog.js`、`full-catalog.json`、`atlas-full.sqlite` 与 `docs/art/`。完成后提交并推送 `docs/`，等待 GitHub Pages 重新构建即可。
+
 ## 制作本地 ZIP
 
 导入后如需便携文件，在仓库目录运行以下命令。目标文件存在时会更新它。
