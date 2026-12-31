@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="catalog.js"></script>
 <script defer src="open-pack.js"></script>
+
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -17,12 +18,13 @@
 <a class="logo" href="./index.html" aria-label="光册首页"><img src="mark.svg" alt="" width="36" height="36">光册 <small>Prompt Atlas</small></a>
 <nav id="nav" aria-label="浏览模式"></nav>
 <div class="account">
-<button id="folder" class="soft" title="选取本地版图册文件夹"><span data-icon="folder"></span>打开本地图册</button>
-<input hidden type="file" webkitdirectory multiple id="picker" aria-label="本地图册文件夹">
-<input hidden type="file" accept=".zip,application/zip" id="zipPicker" aria-label="本地图册 ZIP 包">
+<button class="solid" id="upload" title="选择本项目导出的 ZIP 包，文件只在此浏览器中解包与匹配，不发布到网上">上传 ZIP</button>
+<input hidden type="file" accept=".zip,application/zip" id="zipPicker">
+<a class="soft skill" href="https://github.com/lifeiyu-44/sunall-prompt-atlas/tree/main/skills/sunall-prompts" target="_blank" rel="noreferrer">查看 Skill ↗</a>
 <a class="icon" data-icon="github" href="https://github.com/lifeiyu-44/sunall-prompt-atlas" rel="noopener noreferrer" target="_blank" aria-label="GitHub 仓库" title="GitHub 仓库"></a>
 </div></div></header>
 <main class="wrap">
+<div class="uploadState"><span role="status" id="progress"></span><button id="forget" hidden class="line">移除图册</button></div>
 <section class="headline">
 <div><p id="eyebrow" class="eyebrow">PROMPT ATLAS</p>
 <h1 id="heading">提示词图册</h1>
@@ -65,12 +67,5 @@
 <a id="source" class="soft" target="_blank" rel="noreferrer">查看原帖 ↗</a>
 </div>
 </section></div></dialog>
-<dialog id="choose" class="small" aria-labelledby="choose-title">
-<button class="icon close" data-icon="x" aria-label="取消"></button>
-<h2 id="choose-title">打开本地图册</h2>
-<p>选择本项目导出的 ZIP 包，或包含 <b>catalog.json</b> 和 <b>art</b> 的文件夹。在本机读取，不上传到 GitHub。</p>
-<p>本地图册可能含成人内容。继续即确认你已满 18 岁并有权查看。图片默认隐藏，刷新即可退出本地图册。</p>
-<div class="actions"><button class="solid" id="zipAgree">选择 ZIP 包</button><button class="soft" id="agree">选择文件夹</button></div>
-</dialog>
 <div id="toast" role="status"></div>
 </body></html>

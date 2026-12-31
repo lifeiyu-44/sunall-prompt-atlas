@@ -57,7 +57,7 @@ python tools/atlas.py --local ../sunall-local
 python tools/bundle.py ../sunall-local ../sunall-local.zip
 ```
 
-在图册中点「打开本地图册」和「选择 ZIP 包」。程序只读文件目录、数据清单和所选原图，不执行包内的脚本。也可解压后打开 `sunall-local/index.html`。手动重新压缩的包可能使用不同格式，这时请直接选取文件夹。打包只收录现用图片和目录，不包含历史快照。
+在图册中点「上传 ZIP」。程序只读文件目录、数据清单和所选原图，不执行包内的脚本。也可解压后打开 `sunall-local/index.html`。手动重新压缩的包可能使用不同格式，这时请使用打包命令重新生成。打包只收录现用图片和目录，不包含历史快照。
 
 ## 更新范围
 

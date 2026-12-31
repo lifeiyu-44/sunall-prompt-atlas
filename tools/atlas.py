@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "docs"
 URL = re.compile(r"https://linux\.do/t/topic/([1-9]\d*)(?:/([1-9]\d*))?")
 MEDIA = re.compile(r"art/[a-f0-9]{64}\.(?:jpeg|jpg|webp|png|gif|avif)")
-ALLOWED = set("id title kind date category tags images url author note prompt tile subject ideas accents details permission pairing".split())
+ALLOWED = set("id title kind date category tags images url author note prompt tile sheet subject ideas accents details permission pairing".split())
 
 
 def read(path):
@@ -46,7 +46,7 @@ def validate(rows, site, private=False):
             if not isinstance(r[name],list) or any(not isinstance(v,str) for v in r[name]):
                 raise ValueError(f"{key} {name} 应为字符串数组")
         if r["kind"] == "studio":
-            if not key.startswith("studio-") or r["url"] or r["author"] != "Prompt Atlas" or r["images"]:
+            if r.get("sheet","studio") not in ("daily","studio") or not key.startswith("studio-") or r["url"] or r["author"] != "Prompt Atlas" or r["images"]:
                 raise ValueError("模板必须独立署名")
             if "{主体}" not in r["prompt"] or not r["subject"] or not r["ideas"] or r["tile"] not in range(6):
                 raise ValueError("模板缺少变量或预览")
@@ -195,7 +195,7 @@ def render(rows, site, private=False):
     write(site/"catalog.js","window.ATLAS="+encoded+";\n")
     write(site/"catalog.json",json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
     if private:
-        for name in ("index.html","app.js","style.css","mark.svg","open-pack.js"):
+        for name in ("index.html","app.js","style.css","mark.svg","prompts.html","prompts.js","open-pack.js"):
             write(site/name,(SITE/name).read_bytes())
     else:
         write(ROOT/"CATALOG.md",markdown(rows))

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>提示词分类 · 光册</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="open-pack.js"></script>
+<script defer src="prompts.js"></script>
+</head>
+<body class="reader">
+<header><div class="wrap top">
+<a class="logo" href="./index.html"><img src="mark.svg" alt="" width="36" height="36">光册 <small>Prompt Atlas</small></a>
+<nav aria-label="提示词目录"><a class="nav-link" href="index.html">图文库</a><a class="nav-link current" href="prompts.html" aria-current="page">提示词分类</a></nav>
+<div class="account"><button class="solid" id="upload" title="选择本项目导出的 ZIP 包，文件只在此浏览器中解包与匹配，不发布到网上">上传 ZIP</button>
+<input hidden type="file" accept=".zip,application/zip" id="zipPicker">
+<a class="soft skill" href="https://github.com/lifeiyu-44/sunall-prompt-atlas/tree/main/skills/sunall-prompts" target="_blank" rel="noreferrer">查看 Skill ↗</a></div>
+</div></header>
+<main class="wrap">
+<div class="uploadState"><span role="status" id="progress"></span><button id="forget" hidden class="line">移除图册</button></div>
+<section class="headline">
+<div><p class="eyebrow">PROMPT ATLAS / INDEX</p><h1>提示词分类</h1><p class="muted" id="total">正在读取目录…</p></div>
+<label class="search"><input id="words" type="search" placeholder="搜索提示词、分类、编号…" aria-label="搜索提示词"><kbd>/</kbd></label>
+</section>
+<div id="dates" class="inline"><button id="allNotes" aria-pressed="true" class="chip">全部分类</button><button id="todayNotes" aria-pressed="false" class="chip">今日汇总</button><span id="clock" class="muted"></span></div>
+<div class="textLayout">
+<aside id="toc" aria-label="分类导航"></aside>
+<div id="sections"></div>
+</div>
+</main>
+<div id="toast" role="status"></div>
+<footer class="wrap"><a href="index.html">← 返回图文库</a><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>

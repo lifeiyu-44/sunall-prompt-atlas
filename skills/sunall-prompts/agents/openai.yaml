@@ -1,0 +1,4 @@
+interface:
+  display_name: "光册 · Sunall 提示词"
+  short_description: "按场景查询提示词、原帖和对应图片，改写可复用的创作模板"
+  default_prompt: "使用 $sunall-prompts 从本地图册找出三条适合旅行的摄影提示词，列出配图和原帖。"

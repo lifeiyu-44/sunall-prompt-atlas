@@ -108,7 +108,7 @@ class TestAtlas(unittest.TestCase):
         n=(day-datetime(1970,1,1).date()).days
         rows=atlas.read(atlas.ROOT/"data/studio.json")
         with sqlite3.connect(f"{(atlas.SITE/'atlas.sqlite').as_uri()}?mode=ro",uri=True) as db:
-            self.assertEqual(db.execute("select count(*),count(distinct prompt) from variants").fetchone(),(360,360))
+            self.assertEqual(db.execute("select count(*),count(distinct prompt) from variants").fetchone(),(len(rows)*60,len(rows)*60))
             actual=dict(db.execute("select entry,prompt from today"))
             self.assertEqual(len(actual),len(rows))
             for r in rows:

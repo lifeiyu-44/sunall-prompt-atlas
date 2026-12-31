@@ -18,7 +18,7 @@ def bundle(folder, target):
     if catalog.get("private") is not True: raise ValueError("仅支持本地图册")
     rows=atlas.validate(catalog["rows"],site,True)
     media=sorted(set(m for r in rows for m in r["images"]))
-    names=["catalog.json","atlas.sqlite","catalog.js","index.html","app.js","style.css","mark.svg","open-pack.js"]
+    names=["catalog.json","atlas.sqlite","catalog.js","index.html","app.js","style.css","mark.svg","prompts.html","prompts.js","open-pack.js"]
     names += [name for name in ("README.txt","coverage.csv","pairs.csv") if (site/name).is_file()]
     names += media
     if len(names)>=20000 or sum((site/n).stat().st_size for n in names)>=2**31-10000000:
