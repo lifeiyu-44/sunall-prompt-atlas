@@ -2,7 +2,7 @@
 
 [打开 GitHub Pages 图册](https://lifeiyu-44.github.io/sunall-prompt-atlas/) · [直接在 GitHub 阅读分类提示词](CATALOG.md) · [查看 sunall 的公开活动入口](https://linux.do/u/sunall/activity)
 
-> **当前线上预览**：GitHub Pages 已内置截至 2026-12-31 的完整本地图册快照（210 条记录、193 段提示词、17 条方法笔记、899 张图片），打开即可直接浏览，无需上传 ZIP。快照位于 `docs/full-catalog.js`、`docs/full-catalog.json`、`docs/atlas-full.sqlite` 与 `docs/art/`；内容含成人向图文，仅限有权查看的成年人在授权范围内使用，请勿公开转发。
+> **当前线上预览**：GitHub Pages 已内置截至 2026-12-31 的完整本地图册快照（210 条记录、193 段提示词、17 条方法笔记、899 张图片），并与原仓库的 12 组示例模板、2 条原帖索引合并展示：默认进入「作者图册」，点「图文库」或「今日变体」仍可看示例样片与提示词。页面读取合并后的 `docs/preview-catalog.json`、`docs/atlas-full.sqlite` 与 `docs/art/`；`docs/full-catalog.json` 保留纯作者数据供光册 Skill 离线检索。内容含成人向图文，仅限有权查看的成年人在授权范围内使用，请勿公开转发。
 
 光册将提示词、同组图片、场景和原帖楼层放在一起。可以搜索全文、收藏、切换同组配图、复制整段文字，也可以在没有服务器的电脑上使用。
 

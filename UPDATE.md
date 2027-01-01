@@ -51,14 +51,14 @@ python tools/atlas.py --local ../sunall-local
 
 ## 更新线上预览快照
 
-当前 `main/docs` 已明确用作授权预览入口，在页面启动前由 `full-catalog.js` 覆盖公开模板数据，因此打开首页、提示词分类和今日汇总都会直接读取完整图册。公开模板文件 `catalog.js`、`catalog.json`、`atlas.sqlite`、`data/` 保持不变。
+当前 `main/docs` 已明确用作授权预览入口，在页面启动前由 `preview-catalog.js` 注入合并目录：作者图册、提示词分类和今日汇总读取完整本地图册，同时保留原仓库的 12 组示例模板、今日变体与 2 条原帖索引。`full-catalog.json/js` 只含 210 条作者记录，供光册 Skill 检索；公开模板文件 `catalog.js`、`catalog.json`、`atlas.sqlite`、`data/` 保持不变。
 
 ```sh
 python tools/publish_preview.py
 python -m unittest discover -s tests
 ```
 
-脚本读取 `.private/sunall-local`，校验摘要后同步 `full-catalog.js`、`full-catalog.json`、`atlas-full.sqlite` 与 `docs/art/`。完成后提交并推送 `docs/`，等待 GitHub Pages 重新构建即可。
+脚本读取 `.private/sunall-local`，校验摘要后同步作者快照 `full-catalog.js/json`、合并预览 `preview-catalog.js/json`、`atlas-full.sqlite` 与 `docs/art/`。完成后提交并推送 `docs/`，等待 GitHub Pages 重新构建即可。
 
 ## 制作本地 ZIP
 
