@@ -12,8 +12,10 @@ class TestPreview(unittest.TestCase):
     def test_pages_load_full_snapshot_before_app(self):
         for name, app in (("index.html", "app.js"), ("prompts.html", "prompts.js")):
             html = (atlas.SITE / name).read_text(encoding="utf-8")
-            self.assertLess(html.index('src="catalog.js"'), html.index('src="preview-catalog.js"'))
-            self.assertLess(html.index('src="preview-catalog.js"'), html.index(f'src="{app}"'))
+            self.assertIn('src="catalog.js?v=', html)
+            self.assertIn('src="preview-catalog.js?v=', html)
+            self.assertLess(html.index('src="catalog.js?v='), html.index('src="preview-catalog.js?v='))
+            self.assertLess(html.index('src="preview-catalog.js?v='), html.index(f'src="{app}?v='))
 
     def test_snapshot_is_private_and_complete(self):
         payload = atlas.read(atlas.SITE / "full-catalog.json")

@@ -6,6 +6,7 @@ Skill 离线检索；preview-catalog.js/json 把同一批作者记录与公开�
 """
 from pathlib import Path
 import json
+import re
 
 import atlas
 
@@ -13,9 +14,22 @@ import atlas
 ROOT = atlas.ROOT
 SITE = atlas.SITE
 PRIVATE = ROOT / ".private" / "sunall-local"
+VERSION = "20270101b"
+ASSETS = ("style.css", "mark.svg", "catalog.js", "preview-catalog.js", "open-pack.js", "app.js", "prompts.js", "index.html", "prompts.html")
+
+
+def unversion(html):
+    return re.sub(r'((?:src|href)="[^"]+?)\?v=[^"]*"', r'\1"', html)
+
+
+def stamp(html):
+    for asset in ASSETS:
+        html = re.sub(r'(?<=["\'])' + re.escape(asset) + r'(?:\?v=[^"\']*)?(?=["\'])', asset + "?v=" + VERSION, html)
+    return html
 
 
 def script(html):
+    html = unversion(html)
     for old in ("full-catalog.js", "preview-catalog.js"):
         html = html.replace(f'<script defer src="{old}"></script>\n', "")
     marker = '<script defer src="catalog.js"></script>\n'
@@ -52,9 +66,9 @@ def publish(source=PRIVATE):
     index = index.replace('id="db" href="atlas.sqlite"', 'id="db" href="atlas-full.sqlite"')
     index = index.replace('id="export" href="catalog.json"', 'id="export" href="preview-catalog.json"')
     index = index.replace('id="export" href="full-catalog.json"', 'id="export" href="preview-catalog.json"')
-    atlas.write(SITE / "index.html", index)
+    atlas.write(SITE / "index.html", stamp(index))
     prompts = script((SITE / "prompts.html").read_text(encoding="utf-8"))
-    atlas.write(SITE / "prompts.html", prompts)
+    atlas.write(SITE / "prompts.html", stamp(prompts))
     print(f"preview ready | {len(rows)} local entries + {len(public)} public entries | {len(media)} images | {sum(len(r['prompt']) for r in rows)} local prompt chars")
 
 
